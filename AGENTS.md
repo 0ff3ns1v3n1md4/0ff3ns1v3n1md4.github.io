@@ -15,7 +15,7 @@ These repository-wide rules apply to every human-assisted or autonomous coding t
 
 Use lightweight GitHub Flow: main is the release branch; no permanent develop branch. One Issue or independently reviewable sub-issue per branch and PR.
 
-Naming: <type>/<issue-number>-<slug> (ASCII lowercase, kebab-case slug).
+Naming: `<type>/<issue-number>-<slug>` (ASCII lowercase, kebab-case slug).
 
 | Type | Example |
 | --- | --- |
