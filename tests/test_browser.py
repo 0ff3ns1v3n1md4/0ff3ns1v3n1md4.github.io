@@ -19,6 +19,12 @@ with sync_playwright() as p:
     print('Chromium',browser.version,flush=True)
     page=browser.new_page()
     page.set_content((ROOT/'dist'/'index.html').read_text())
+    sparkles=page.locator('[data-digest] .sparkle')
+    assert sparkles.count()==4, sparkles.count()
+    assert sparkles.first.evaluate('(el) => el.tagName.toLowerCase()')=='svg'
+    assert sparkles.first.evaluate('(el) => getComputedStyle(el).animationName')=='sparkle-pop'
+    page.emulate_media(reduced_motion='reduce')
+    assert sparkles.first.evaluate('(el) => getComputedStyle(el).animationName')=='none'
     for i,data in enumerate([b'',b'abc',b'The quick brown fox jumps over the lazy dog',b'a'*55]):
         page.locator('#v'+str(i)).check()
         check(read(page,'SHA-256'),hashlib.sha256(data).hexdigest(),f'SHA-256 vector {i}')

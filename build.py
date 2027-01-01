@@ -86,7 +86,8 @@ def digest_markup(label, reverse=False):
                     expr=mod(floor(f'{v("o"+s+p)} / {1<<shift}'),256)
                     pieces.append(f'<span class="byte" style="--digit:{expr}"></span>')
     else: pieces=[f'<span class="limb" style="--digit:{v("o"+s+p)}"></span>' for s in state for p in 'hl']
-    return f'<section class="result" data-digest="{label}"><div class="eyebrow">{label}</div><div class="digest">'+''.join(pieces)+'</div></section>'
+    sparkle='<svg class="sparkle" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16"><path d="M9.6 2.279a.426.426 0 0 1 .8 0l.407 1.112a6.386 6.386 0 0 0 3.802 3.802l1.112.407a.426.426 0 0 1 0 .8l-1.112.407a6.386 6.386 0 0 0-3.802 3.802l-.407 1.112a.426.426 0 0 1-.8 0l-.407-1.112a6.386 6.386 0 0 0-3.802-3.802L4.279 8.4a.426.426 0 0 1 0-.8l1.112-.407a6.386 6.386 0 0 0 3.802-3.802L9.6 2.279Zm-4.267 8.837a.178.178 0 0 1 .334 0l.169.464a2.662 2.662 0 0 0 1.584 1.584l.464.169a.178.178 0 0 1 0 .334l-.464.169a2.662 2.662 0 0 0-1.584 1.584l-.169.464a.178.178 0 0 1-.334 0l-.169-.464a2.662 2.662 0 0 0-1.584-1.584l-.464-.169a.178.178 0 0 1 0-.334l.464-.169a2.662 2.662 0 0 0 1.584-1.584l.169-.464ZM2.8.14a.213.213 0 0 1 .4 0l.203.556a3.2 3.2 0 0 0 1.901 1.901l.556.203a.213.213 0 0 1 0 .4l-.556.203a3.2 3.2 0 0 0-1.901 1.901L3.2 5.86a.213.213 0 0 1-.4 0l-.203-.556A3.2 3.2 0 0 0 .696 3.403L.14 3.2a.213.213 0 0 1 0-.4l.556-.203A3.2 3.2 0 0 0 2.597.696L2.8.14Z"/></svg>'
+    return f'<section class="result" data-digest="{label}"><div class="eyebrow"><span>{label}</span>{sparkle}</div><div class="digest">'+''.join(pieces)+'</div></section>'
 
 # Inputs selected via radio: write padded words into inherited source variables.
 # The circuit receives these as input, not precomputed hashes.
@@ -113,6 +114,7 @@ style='''*{box-sizing:border-box}body{margin:0;background:#10151c;color:#e2e8f0;
 @counter-style hex4{system:numeric;symbols:"0" "1" "2" "3" "4" "5" "6" "7" "8" "9" "a" "b" "c" "d" "e" "f";pad:4 "0"}
 @counter-style hex2{system:numeric;symbols:"0" "1" "2" "3" "4" "5" "6" "7" "8" "9" "a" "b" "c" "d" "e" "f";pad:2 "0"}
 .limb,.byte{counter-reset:digit var(--digit)}.limb::after{content:counter(digit,hex4)}.byte::after{content:counter(digit,hex2)}
+.result .eyebrow{display:flex;align-items:center;gap:8px}.sparkle{flex:none;color:#a7f3d0;fill:currentColor;transform-origin:center;animation:sparkle-pop .65s ease-out 1}@keyframes sparkle-pop{0%{transform:scale(.45) rotate(-12deg);opacity:.35}55%{transform:scale(1.18) rotate(6deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:.9}}@media(prefers-reduced-motion:reduce){.sparkle{animation:none}}
 '''
 regs.add('digit')
 stylesheet=style+'\n'+''.join(f'@property --{n} {{ syntax: "<integer>"; inherits: true; initial-value: 0; }}\n' for n in sorted(regs))+'\n'+''.join(css)
